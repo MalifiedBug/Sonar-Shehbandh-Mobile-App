@@ -18,7 +18,7 @@ export default function Root({ children }: PropsWithChildren) {
           set `overflow: auto` on the body style below.
         */}
         <meta name="theme-color" content="#8B1818" />
-        <title>Sonar Shehbandh Community</title>
+        <title>सुवर्णबंध – Sonar Shehbandh Community</title>
         <ScrollViewStyleReset />
         <style
           dangerouslySetInnerHTML={{
