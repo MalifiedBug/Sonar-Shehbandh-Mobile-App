@@ -9,7 +9,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.emergent.sonarshehbandh.hxexh3",
+      "bundleIdentifier": "com.suvarnabandha.app",
       "infoPlist": {
         "NSPhotoLibraryUsageDescription": "Add member, biodata and shop photos"
       }
@@ -19,7 +19,7 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#8B1818"
       },
-      "package": "com.emergent.sonarshehbandh.hxexh3",
+      "package": "com.suvarnabandha.app",
       "permissions": [],
       "blockedPermissions": [
         "android.permission.READ_MEDIA_IMAGES",

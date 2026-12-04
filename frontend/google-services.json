@@ -7,9 +7,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:508990224413:android:20c916be59442e2f50eef4",
+        "mobilesdk_app_id": "1:508990224413:android:05ec3eedce5aaad250eef4",
         "android_client_info": {
-          "package_name": "com.emergent.sonarshehbandh.hxexh3"
+          "package_name": "com.suvarnabandha.app"
         }
       },
       "oauth_client": [],

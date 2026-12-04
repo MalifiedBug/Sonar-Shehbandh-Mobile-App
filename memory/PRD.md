@@ -71,3 +71,4 @@ Bilingual (English / मराठी) Sonar Samaj community portal under the hea
 - 2026-06: App display name changed to सुवर्णबंध (app.json name).
 - 2026-06: google-services.json generated (Android client only, key from FIREBASE_ANDROID_API_KEY) + android.googleServicesFile in app.json. Deploy health check: FAIL - Supabase/Postgres stack flagged unsupported; prod logs show asyncpg ENOTFOUND tenant/user postgres.<ref> not found.
 - 2026-06: Supabase keep-alive background task (every 12h: select on sonar.users + storage list) started in startup().
+- 2026-12: Package/bundle id changed to com.suvarnabandha.app (app.json android.package + ios.bundleIdentifier, google-services.json client 1:508990224413:android:05ec3eedce5aaad250eef4, RevenueCat setup re-run).

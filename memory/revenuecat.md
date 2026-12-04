@@ -1,7 +1,7 @@
 # RevenueCat — integrated (tested iterations 13-14) (2026-06)
 ## Identifiers
 - rc_project_id: proj11931e7c
-- apple_app_id: app157d3d7f50
+- apple_app_id: app157d3d7f50 (bundle com.suvarnabandha.app; setup re-run 2026-12)
 - play_app_id: app641dd56adc
 - entitlement_lookup_key: pro
 - offering_lookup_key: default
