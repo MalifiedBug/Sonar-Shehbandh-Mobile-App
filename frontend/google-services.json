@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "508990224413",
+    "project_id": "sonar-snehabandh-community",
+    "storage_bucket": "sonar-snehabandh-community.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:508990224413:android:20c916be59442e2f50eef4",
+        "android_client_info": {
+          "package_name": "com.emergent.sonarshehbandh.hxexh3"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCG6GrimSkt6wfM4ng14MdnfN59B_7PxO8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

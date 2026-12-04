@@ -69,3 +69,5 @@ Bilingual (English / मराठी) Sonar Samaj community portal under the hea
 - Razorpay capture fix (automatic capture + fallback capture of authorized payments); old Cashfree orders expired. Tested iteration 12. Upgrade rule: new plan applies now, +365 days on top of current expiry (proration pending user ask).
 - 2026-06 RevenueCat: single 'Sonar Pro' yearly store sub on phones (Test Store in preview, labeled SIMULATED); Razorpay plans hidden on native, kept on web. X-Store-Pro header -> paid_rank rank 1 (client-trusted, owner accepted). See /app/memory/revenuecat.md.
 - 2026-06: App display name changed to सुवर्णबंध (app.json name).
+- 2026-06: google-services.json generated (Android client only, key from FIREBASE_ANDROID_API_KEY) + android.googleServicesFile in app.json. Deploy health check: FAIL - Supabase/Postgres stack flagged unsupported; prod logs show asyncpg ENOTFOUND tenant/user postgres.<ref> not found.
+- 2026-06: Supabase keep-alive background task (every 12h: select on sonar.users + storage list) started in startup().

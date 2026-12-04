@@ -974,6 +974,24 @@ async def startup():
         logger.info("Supabase storage ready")
     except Exception as e:
         logger.error(f"Supabase storage init failed: {e}")
+    task = asyncio.create_task(_keep_supabase_awake())
+    _bg_tasks.add(task)
+
+
+KEEPALIVE_HOURS = 12
+
+
+async def _keep_supabase_awake():
+    """Supabase free projects pause after 7 days without activity; touch the database and storage API twice a day.
+    (A project that is already paused must be restored once from the Supabase dashboard.)"""
+    while True:
+        await asyncio.sleep(KEEPALIVE_HOURS * 3600)
+        try:
+            await pg.fetchval("select count(*) from sonar.users")
+            await run_in_threadpool(lambda: storage.client().storage.from_(storage.BUCKET).list("", {"limit": 1}))
+            logger.info("Supabase keep-alive ping ok")
+        except Exception as e:
+            logger.error(f"Supabase keep-alive ping failed: {e}")
 
 
 @app.on_event("shutdown")
