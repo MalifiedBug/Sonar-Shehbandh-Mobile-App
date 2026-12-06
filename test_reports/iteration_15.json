@@ -1,0 +1,26 @@
+{
+  "summary": "Checked the package-name migration to com.suvarnabandha.app. `npx expo config --json` resolves android.package=com.suvarnabandha.app, ios.bundleIdentifier=com.suvarnabandha.app and android.googleServicesFile=./google-services.json. No 'hxexh3' or 'com.emergent.sonarshehbandh' strings remain in /app/frontend (excluding node_modules, including .expo and .metro-cache) or in /app/backend. There is no app.config.*, eas.json, android/, ios/ or custom plugin that could override the package. google-services.json is valid JSON with 1 client: package_name=com.suvarnabandha.app, mobilesdk_app_id=1:508990224413:android:05ec3eedce5aaad250eef4, and an api_key that starts with AIza (39 chars). `expo prebuild --platform android --no-install` ran in a temporary copy (/tmp/pb), which was deleted afterwards. The generated build.gradle has namespace and applicationId set to com.suvarnabandha.app, Kotlin sources are under com/suvarnabandha/app, the google-services plugin is applied, and app/google-services.json matches the package. Library providers (FileSystemFileProvider, ImagePickerFileProvider and others) use ${applicationId}, so their authorities will become com.suvarnabandha.app.*. The web preview loads the login screen. If the AAB still has the old package, the cause is outside the repo, in the build pipeline or a cached native project.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/test_reports/iteration_15.json"],
+  "action_items": [
+    "Build pipeline/deployer: build from a clean prebuild (no cached android/ folder from the old package) so applicationId comes from app.json. Repo config is correct.",
+    "Generated versionCode is 1 (app.json has no android.versionCode). If Play already has an upload under the new package, set expo.android.versionCode higher, or let EAS remote versioning handle it.",
+    "Low: /app/memory/PRD.md line 25 still mentions the old package com.emergent.sonarshehbandh.hxexh3 and says google-services.json is PENDING. Update the doc. It has no build impact.",
+    "Low/FYI: the scheme and slug are still 'frontend' (deep-link scheme 'frontend://'). This doesn't block anything but is generic. Change it only if wanted.",
+    "FYI: the RevenueCat Android app and the Firebase/FCM project must be registered for com.suvarnabandha.app. The google-services.json file matches it, so check the RevenueCat dashboard."
+  ],
+  "critical_code_review_comments": [],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Package migration verified at config/prebuild level. Prebuild check method: copy /app/frontend (excluding node_modules) to /tmp, symlink node_modules, then run `CI=1 npx expo prebuild --platform android --no-install`. Never create android/ in /app/frontend.",
+  "rca_of_issue": "The repo config resolves to com.suvarnabandha.app everywhere. The AAB Play rejected must have been built before the app.json change, or by a pipeline that reused an old generated native project or cached config."
+}

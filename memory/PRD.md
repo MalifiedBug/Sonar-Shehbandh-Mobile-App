@@ -22,7 +22,7 @@ Bilingual (English / मराठी) Sonar Samaj community portal under the hea
 - Emergent managed push relay: POST /api/register-push (binds the device to the logged-in user), send_push helper, fire-and-forget notify()
 - Triggers: entry approved/rejected → owner; news/event/notice posted → all members; new submission or complaint → admins
 - Frontend: handler + Android channel at module scope, warm/cold tap routing, weekly settings nudge, registration on every app open
-- PENDING: frontend/google-services.json. The file the user supplied was for package com.aistudio.societymanager.smgr; the app's package is com.emergent.sonarshehbandh.hxexh3. Once the correct file arrives, set expo.android.googleServicesFile in app.json. FIREBASE_ANDROID_API_KEY is saved in the backend secrets.
+- PENDING: frontend/google-services.json. The file the user supplied was for package com.aistudio.societymanager.smgr; the app's package is com.suvarnabandha.app. Once the correct file arrives, set expo.android.googleServicesFile in app.json. FIREBASE_ANDROID_API_KEY is saved in the backend secrets.
 
 ## Notification Inbox (2026-06)
 - Every alert is stored per user in `notifications`, written before the push is sent, so nothing is lost if a push fails
@@ -72,3 +72,4 @@ Bilingual (English / मराठी) Sonar Samaj community portal under the hea
 - 2026-06: google-services.json generated (Android client only, key from FIREBASE_ANDROID_API_KEY) + android.googleServicesFile in app.json. Deploy health check: FAIL - Supabase/Postgres stack flagged unsupported; prod logs show asyncpg ENOTFOUND tenant/user postgres.<ref> not found.
 - 2026-06: Supabase keep-alive background task (every 12h: select on sonar.users + storage list) started in startup().
 - 2026-12: Package/bundle id changed to com.suvarnabandha.app (app.json android.package + ios.bundleIdentifier, google-services.json client 1:508990224413:android:05ec3eedce5aaad250eef4, RevenueCat setup re-run).
+- 2026-12: Play rejected AAB with old package (built before change / cached native project). Config verified (iteration 15); sent to deployer for clean rebuild.
